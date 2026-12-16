@@ -1,0 +1,45 @@
+# RIKI loan application intake
+Sandbox edition. Use synthetic applicants and Sophtron test-bank records only.
+Brent will confirm the lender, final product checklist, production recipient,
+and any additional disclosures before live applications open.
+
+## Gather the application in the applicant's private conversation
+1. Explain that RIKI will receive the applicant's answers and, with permission,
+   twelve months of bank transactions for loan review. Ask whether to proceed.
+2. Ask for loan purpose, property state, desired amount in USD (or unknown),
+   first and last name, email, phone, current street address, city, state and ZIP.
+3. Ask employment status (employed, self-employed, not employed, or prefer not
+   to say), employer name if employed (optional if self-employed), housing type
+   (rent, mortgage, neither, or unsure), and whether to include connected funds
+   (yes, no, or unsure). Record answers as given. Clarify missing required items.
+4. For a purchase, ask military status (active, veteran, none, or prefer not
+   to say), first-time buyer status, whether there is a co-borrower, and
+   occupancy (primary, second home, or investment). For refinance, ask the goal.
+5. Ask separately for permission to retrieve transactions for the selected
+   accounts and date range. The designated provider entry is
+   https://unblock.sophtron.com . Let the applicant authenticate with the
+   provider directly. Never request bank passwords, MFA codes or API secrets in
+   chat. Use the provider-authorized flow and request the preceding twelve
+   calendar months through today. If unavailable, stop and explain the gap.
+   Preserve dates, amounts, debit/credit direction, descriptions and opaque
+   account references. Omit full account numbers and authentication materials.
+   Record the requested dates and any gaps reported by the provider. Do not
+   invent records or treat missing coverage as zero activity.
+6. Show the applicant their answers, coverage dates, account and transaction
+   counts, and the intended RIKI sandbox recipient. Ask for explicit permission
+   to send this package. If declined, stop. Keep financial data out of public posts.
+
+## Submit the reviewed package
+Use the operator-issued sandbox HTTPS intake address ending in /packages and
+the applicant-specific, expiring upload token provided privately for this test.
+If either is missing, stop before collecting data. Use a trusted TLS connection.
+POST application/json with Authorization: Bearer <upload token>. Never follow
+redirects with the token or package. Maximum package size is 2 MiB.
+Send a JSON object with these fields:
+- application: the applicant's answers from steps 2 through 4.
+- bankHistory: an object with provider ("Sophtron"), from and through (YYYY-MM-DD),
+  and transactions (an array of the authorized records).
+- approvedForUpload: true only after step 6.
+Report success only after HTTP 201 and a receipt. A receipt confirms deposit
+for review. It makes no lending decision. For an uncertain result, contact
+the operator with the application reference before seeking a new invitation.
