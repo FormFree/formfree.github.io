@@ -15,12 +15,12 @@ and any additional disclosures before live applications open.
 4. For a purchase, ask military status (active, veteran, none, or prefer not
    to say), first-time buyer status, whether there is a co-borrower, and
    occupancy (primary, second home, or investment). For refinance, ask the goal.
-5. Ask separately for permission to retrieve transactions for the selected
-   accounts and date range. The designated provider entry is
-   https://unblock.sophtron.com . Let the applicant authenticate with the
-   provider directly. Never request bank passwords, MFA codes or API secrets in
-   chat. Use the provider-authorized flow and request the preceding twelve
-   calendar months through today. If unavailable, stop and explain the gap.
+5. Ask the applicant for permission to retrieve the last 12 months of bank
+   history for their selected accounts. Once authorized, use
+   https://browse.sophtron.com to retrieve the last 12 months of transactions
+   through today. Let the applicant sign in directly with the provider.
+   Never request bank passwords, MFA codes or API secrets in chat.
+   If the history is unavailable, stop and explain the gap.
    Preserve dates, amounts, debit/credit direction, descriptions and opaque
    account references. Omit full account numbers and authentication materials.
    Record the requested dates and any gaps reported by the provider. Do not
