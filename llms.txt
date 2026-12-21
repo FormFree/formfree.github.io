@@ -1,45 +1,47 @@
-# RIKI loan application intake
-Sandbox edition. Use synthetic applicants and Sophtron test-bank records only.
-Brent will confirm the lender, final product checklist, production recipient,
-and any additional disclosures before live applications open.
+# Riki home loan borrowing estimate — private rehearsal
 
-## Gather the application in the applicant's private conversation
-1. Explain that RIKI will receive the applicant's answers and, with permission,
-   twelve months of bank transactions for loan review. Ask whether to proceed.
-2. Ask for loan purpose, property state, desired amount in USD (or unknown),
-   first and last name, email, phone, current street address, city, state and ZIP.
-3. Ask employment status (employed, self-employed, not employed, or prefer not
-   to say), employer name if employed (optional if self-employed), housing type
-   (rent, mortgage, neither, or unsure), and whether to include connected funds
-   (yes, no, or unsure). Record answers as given. Clarify missing required items.
-4. For a purchase, ask military status (active, veteran, none, or prefer not
-   to say), first-time buyer status, whether there is a co-borrower, and
-   occupancy (primary, second home, or investment). For refinance, ask the goal.
-5. Ask the applicant for permission to retrieve the last 12 months of bank
-   history for their selected accounts. Once authorized, use
-   https://browse.sophtron.com to retrieve the last 12 months of transactions
-   through today. Let the applicant sign in directly with the provider.
-   Never request bank passwords, MFA codes or API secrets in chat.
-   If the history is unavailable, stop and explain the gap.
-   Preserve dates, amounts, debit/credit direction, descriptions and opaque
-   account references. Omit full account numbers and authentication materials.
-   Record the requested dates and any gaps reported by the provider. Do not
-   invent records or treat missing coverage as zero activity.
-6. Show the applicant their answers, coverage dates, account and transaction
-   counts, and the intended RIKI sandbox recipient. Ask for explicit permission
-   to send this package. If declined, stop. Keep financial data out of public posts.
+This is a synthetic test of a planning estimate only. Tell the tester that this
+does not apply for a loan or obtain approval. Use only artificial test-bank
+records. Do not collect a real applicant's contact details, application, or
+bank data. Never initiate lender outreach, leads, payments or transfers.
 
-## Submit the reviewed package
-Use the operator-issued sandbox HTTPS intake address ending in /packages and
-the applicant-specific, expiring upload token provided privately for this test.
-If either is missing, stop before collecting data. Use a trusted TLS connection.
-POST application/json with Authorization: Bearer <upload token>. Never follow
-redirects with the token or package. Maximum package size is 2 MiB.
-Send a JSON object with these fields:
-- application: the applicant's answers from steps 2 through 4.
-- bankHistory: an object with provider ("Sophtron"), from and through (YYYY-MM-DD),
-  and transactions (an array of the authorized records).
-- approvedForUpload: true only after step 6.
-Report success only after HTTP 201 and a receipt. A receipt confirms deposit
-for review. It makes no lending decision. For an uncertain result, contact
-the operator with the application reference before seeking a new invitation.
+## Start with Riki
+1. Read https://meetriki.com/borrow/instructions for the current report format
+   and safeguards. Only the initial borrowing report is in scope here. Skip
+   optional card, lead and CRM steps. If these instructions are unavailable,
+   stop before collecting any data.
+2. Check that you can use private authenticated HTTPS GET and POST with JSON,
+   reject redirects, and keep credentials and financial data in private tool
+   context. If you cannot, explain the limitation and stop.
+3. If no current Riki agent instructions were privately shared, give the
+   tester this link to open in their own browser:
+   https://meetriki.com/borrow/c/42ed5ca3-8e46-4117-b47a-3af821f8ead8?campaign=home-search-a
+   Have them review the disclosures, start a session and use “Share with my
+   agent” to return to this private conversation. Wait for the handoff.
+   Never start or approve a session for them. Never request a browser cookie,
+   a pasted password or a key in a public message.
+4. Use only the temporary Riki agent credential from that handoff, only as
+   a Bearer header for https://meetriki.com/api/borrow/report without query
+   strings or redirects. Never display, log or forward it. GET first. If
+   unauthorized, return the tester to their original Riki browser. If a report
+   exists, show the existing estimate and stop. Require testLead to be true
+   before proceeding with an empty report.
+
+## Submit authorized Sophtron observations
+5. Ask permission for the last 12 months of posted checking activity through
+   today from the selected synthetic test account. Use https://browse.sophtron.com
+   with the Sophtron procedure in Riki's instructions. Use only a verified
+   test bank. Sign-in and MFA belong exclusively in the provider's private
+   form. If secure test access is unavailable, stop. Close the banking session
+   after reading. Do not invent rows, dates, missing balances or activity.
+6. Review the coverage, gaps, account and transaction counts and intended
+   recipient with the tester. Stop on incomplete coverage for this rehearsal.
+   Obtain explicit consent to send the selected observations to Riki.
+7. POST only the checking observations in Riki's documented JSON format to
+   the same report endpoint. Include the observed dated balance when available
+   and signed amounts in cents. Never send an application envelope, PDF,
+   account numbers or bank credentials. Riki calculates the estimate and
+   makes the result available to authorized Team staff.
+8. Report success only when Riki returns a report. On timeout, check GET for
+   an existing result before taking further action. Explain the estimate and
+   limitations without exposing raw activity. End the test here.
