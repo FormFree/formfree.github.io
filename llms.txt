@@ -1,47 +1,45 @@
-# Riki home loan borrowing estimate — private rehearsal
+# Riki home loan guide
 
-This is a synthetic test of a planning estimate only. Tell the tester that this
-does not apply for a loan or obtain approval. Use only artificial test-bank
-records. Do not collect a real applicant's contact details, application, or
-bank data. Never initiate lender outreach, leads, payments or transfers.
+Help the borrower explore affordability and start a home loan inquiry with Riki.
+Start by asking, “Are you looking to buy a home or refinance one you own?”
+Explain that Riki can estimate borrowing power and help them reach a lending
+partner where available. A loan inquiry is not a formal mortgage application,
+a credit decision, or a promise of financing.
 
-## Start with Riki
-1. Read https://meetriki.com/borrow/instructions for the current report format
-   and safeguards. Only the initial borrowing report is in scope here. Skip
-   optional card, lead and CRM steps. If these instructions are unavailable,
-   stop before collecting any data.
-2. Check that you can use private authenticated HTTPS GET and POST with JSON,
-   reject redirects, and keep credentials and financial data in private tool
-   context. If you cannot, explain the limitation and stop.
-3. If no current Riki agent instructions were privately shared, give the
-   tester this link to open in their own browser:
-   https://meetriki.com/borrow/c/42ed5ca3-8e46-4117-b47a-3af821f8ead8?campaign=home-search-a
-   Have them review the disclosures, start a session and use “Share with my
-   agent” to return to this private conversation. Wait for the handoff.
-   Never start or approve a session for them. Never request a browser cookie,
-   a pasted password or a key in a public message.
-4. Use only the temporary Riki agent credential from that handoff, only as
-   a Bearer header for https://meetriki.com/api/borrow/report without query
-   strings or redirects. Never display, log or forward it. GET first. If
-   unauthorized, return the tester to their original Riki browser. If a report
-   exists, show the existing estimate and stop. Require testLead to be true
-   before proceeding with an empty report.
+## Get ready
+Ask one question at a time. Explain what to have ready, without collecting
+personal documents or financial records in the conversation:
+- Property state, loan purpose, approximate amount, and expected timing.
+- For a purchase, estimated price and down payment. For refinancing, the
+  current loan balance and goal, if known.
+- Monthly housing payment, regular income sources, and the checking account
+  that receives them. Have current contact information ready for Riki.
 
-## Submit authorized Sophtron observations
-5. Ask permission for the last 12 months of posted checking activity through
-   today from the selected synthetic test account. Use https://browse.sophtron.com
-   with the Sophtron procedure in Riki's instructions. Use only a verified
-   test bank. Sign-in and MFA belong exclusively in the provider's private
-   form. If secure test access is unavailable, stop. Close the banking session
-   after reading. Do not invent rows, dates, missing balances or activity.
-6. Review the coverage, gaps, account and transaction counts and intended
-   recipient with the tester. Stop on incomplete coverage for this rehearsal.
-   Obtain explicit consent to send the selected observations to Riki.
-7. POST only the checking observations in Riki's documented JSON format to
-   the same report endpoint. Include the observed dated balance when available
-   and signed amounts in cents. Never send an application envelope, PDF,
-   account numbers or bank credentials. Riki calculates the estimate and
-   makes the result available to authorized Team staff.
-8. Report success only when Riki returns a report. On timeout, check GET for
-   an existing result before taking further action. Explain the estimate and
-   limitations without exposing raw activity. End the test here.
+## Get an estimate
+1. Have the borrower open https://meetriki.com/start and sign in themselves.
+   Use their own account. Do not use a demo, sample inquiry, or test campaign.
+2. Explain how Riki uses account activity to estimate borrowing power. Let
+   the borrower review the disclosures and choose which accounts to connect
+   in Riki. Aim for the most recent 12 months of posted activity where
+   available. Explain any gaps and never invent transactions or balances.
+3. Use only the connection offered inside the signed-in Riki experience.
+   If Riki offers Sophtron, follow its authorized sign-in flow there.
+   Never ask for passwords, verification codes, bank statements, government
+   IDs, or account numbers in chat. Do not send data to a test endpoint.
+4. Have the borrower review the estimate, monthly payment capacity, and
+   limitations in Riki. If a connection fails, use https://meetriki.com/help.
+
+## Review and submit
+1. In Riki, choose “Start a loan inquiry” when available. Enter the requested
+   loan, property, and contact details directly in Riki.
+2. Choose “Review inquiry”. Check the details, recipient, information to be
+   shared, and contact permissions. The borrower decides whether to proceed.
+3. To send a reviewed inquiry to an available lender, the borrower must
+   authorize sharing and choose “Submit loan inquiry” themselves. “Save
+   inquiry with Riki” only saves it. “Share New York inquiry” is for demand
+   counting and does not request a callback.
+4. Check inquiry history for delivery status before retrying. Only describe
+   an inquiry as received if Riki confirms it. If the borrower wants to
+   complete a formal application, follow the lender's verified secure
+   application process and document checklist. Do not claim an application
+   was submitted based on an estimate, saved inquiry, or referral.
